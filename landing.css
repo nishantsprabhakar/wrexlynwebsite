@@ -68,3 +68,36 @@ html,body{max-width:100%;overflow-x:hidden}
 .insideCta .primary{background:var(--cyan);color:var(--ink)}
 .insideCta .secondary{border:1px solid var(--line);color:#eef8f2}
 @media (max-width:900px){.insideHead,.insideGrid{grid-template-columns:1fr}}
+
+/* ---------- Any model. Anywhere. — the rotating globe ---------- */
+.globeSec{position:relative;padding:130px 0 120px;overflow:hidden;border-bottom:1px solid var(--line);background:radial-gradient(900px 520px at 72% 50%,rgba(38,164,126,.13),transparent 70%)}
+.globeGrid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:40px;align-items:center}
+.globeCopy h2{margin:18px 0 22px}
+.globeLead{color:var(--muted);line-height:1.75;font-size:17px;max-width:480px;margin:0 0 30px}
+.globeFacts{list-style:none;margin:0;padding:0;display:grid;gap:0;max-width:460px;border-top:1px solid var(--line)}
+.globeFacts li{display:flex;justify-content:space-between;gap:16px;padding:15px 0;border-bottom:1px solid var(--line);font-family:var(--font-mono);font-size:12px;letter-spacing:.08em}
+.globeFacts b{color:#eef8f2;font-weight:700;text-transform:uppercase}.globeFacts span{color:var(--muted)}
+.globeStage{position:relative;aspect-ratio:1;width:100%;max-width:620px;justify-self:center}
+#globe{position:absolute;inset:0;width:100%;height:100%;cursor:grab;opacity:0;transform:scale(.92);transition:opacity 1.4s ease,transform 1.6s cubic-bezier(.2,.8,.2,1);touch-action:pan-y;outline:none;border-radius:50%}
+#globe:focus-visible{box-shadow:0 0 0 2px var(--cyan)}
+.globeStage.ready #globe{opacity:1;transform:none}.globeStage.grabbing #globe{cursor:grabbing}
+.globeHalo{position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle at 50% 50%,rgba(99,247,194,.16),rgba(99,247,194,.04) 55%,transparent 70%);filter:blur(10px)}
+.globeRing{position:absolute;inset:3%;border-radius:50%;border:1px solid rgba(99,247,194,.14)}
+.globeRing.r1{transform:rotateX(74deg) rotateZ(0deg);animation:globeOrbit 26s linear infinite}
+.globeRing.r2{inset:-4%;border-style:dashed;border-color:rgba(99,247,194,.10);transform:rotateX(70deg) rotateY(18deg);animation:globeOrbit 40s linear infinite reverse}
+@keyframes globeOrbit{to{rotate:360deg}}
+.globeChip{position:absolute;display:flex;align-items:center;gap:8px;padding:8px 13px;border:1px solid rgba(99,247,194,.35);background:rgba(7,17,15,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-family:var(--font-mono);font-size:10.5px;letter-spacing:.14em;font-weight:700;color:#d9fff0;box-shadow:0 10px 30px -14px rgba(99,247,194,.5);animation:chipFloat 6s ease-in-out infinite;pointer-events:none}
+.globeChip i{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 0 rgba(99,247,194,.6);animation:chipPing 2.2s ease-out infinite}
+.globeChip.g1{left:2%;top:22%}.globeChip.g2{right:0;top:12%;animation-delay:-2s}.globeChip.g3{right:6%;bottom:16%;animation-delay:-4s}
+@keyframes chipFloat{50%{transform:translateY(-10px)}}
+@keyframes chipPing{70%{box-shadow:0 0 0 9px rgba(99,247,194,0)}100%{box-shadow:0 0 0 0 rgba(99,247,194,0)}}
+.globeHint{position:absolute;left:50%;bottom:-6px;translate:-50%;margin:0;font-family:var(--font-mono);font-size:10px;letter-spacing:.24em;color:#5f7c72}
+.globeStage.noGl #globe{opacity:1;transform:none;background:radial-gradient(circle at 38% 34%,rgba(99,247,194,.35),rgba(20,80,62,.55) 45%,rgba(7,17,15,.9) 70%);box-shadow:inset -30px -40px 80px rgba(0,0,0,.6)}
+.globeStage.noGl .globeHint{display:none}
+@media(max-width:900px){.globeGrid{grid-template-columns:1fr}.globeStage{max-width:520px;margin-top:10px}.globeSec{padding:96px 0 90px}}
+@media(max-width:600px){.globeChip{font-size:9px;padding:6px 9px}.globeChip.g1{left:0}.globeLead{font-size:15.5px}.globeFacts li{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.globeRing,.globeChip,.globeChip i{animation:none}#globe{transition:none}}
+
+/* magnetic buttons and decoding section labels (landing.js) */
+.magnetic{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.magnetic.pulling{transition:transform .08s linear}

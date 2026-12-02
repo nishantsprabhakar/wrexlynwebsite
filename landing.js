@@ -24,6 +24,29 @@
     const r = card.getBoundingClientRect(); card.style.setProperty("--x", `${e.clientX-r.left}px`); card.style.setProperty("--y", `${e.clientY-r.top}px`);
   }));
 
+  // magnetic calls to action: they lean toward the pointer
+  if (!reduce && matchMedia("(hover:hover) and (pointer:fine)").matches) {
+    document.querySelectorAll(".heroActions a, .navcta, .finalCta a").forEach(el => {
+      el.classList.add("magnetic");
+      el.addEventListener("pointermove", e => { const r = el.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+        el.classList.add("pulling"); el.style.transform = `translate(${dx * .18}px, ${dy * .32}px)`; });
+      el.addEventListener("pointerleave", () => { el.classList.remove("pulling"); el.style.transform = ""; });
+    });
+  }
+
+  // section labels decode into place the first time they appear
+  if (!reduce) {
+    const glyphs = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/<>#*";
+    const decode = el => { const final = el.textContent; if (!final.trim() || el.children.length) return; el.setAttribute("aria-label", final);
+      const start = performance.now(), dur = 700;
+      const step = now => { const p = Math.min(1, (now - start) / dur), n = Math.floor(final.length * p);
+        el.textContent = final.slice(0, n) + final.slice(n).replace(/[^\s·]/g, () => glyphs[Math.floor(Math.random() * glyphs.length)]);
+        if (p < 1) requestAnimationFrame(step); else { el.textContent = final; el.removeAttribute("aria-label"); } };
+      requestAnimationFrame(step); };
+    const tagObs = new IntersectionObserver(entries => entries.forEach(en => { if (en.isIntersecting) { decode(en.target); tagObs.unobserve(en.target); } }), { threshold: .9 });
+    document.querySelectorAll(".sectionTag").forEach(el => tagObs.observe(el));
+  }
+
   const missions = {
     engineering: ["MISSION / ENGINEERING", "Refactor the service. Prove the build. Ship the patch.", ["Repository mapped", "Patch implemented", "Project checks running", "Evidence package queued"]],
     diligence: ["MISSION / DILIGENCE", "Build the model. Find the risk. Brief the room.", ["Evidence extracted", "Operating model built", "IC presentation generating", "Cross-artifact verification"]],
