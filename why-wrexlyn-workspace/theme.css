@@ -55,3 +55,8 @@
 @media (prefers-reduced-motion:reduce){.gl-ring,.gl-chip,.gl-chip i{animation:none}.gl-stage canvas{transition:none}}
 html.wx-reduce .gl-ring,html.wx-reduce .gl-chip,html.wx-reduce .gl-chip i{animation:none}
 @media (max-width:600px){.gl-chip{font-size:9.5px;padding:6px 9px}}
+
+/* globe placement fixes */
+.gl-ring{display:none}
+.gl-hint{bottom:3%}
+.gl-chip.c1{left:2%;top:24%}.gl-chip.c2{right:2%;top:14%}.gl-chip.c3{right:6%;bottom:18%}

@@ -8,8 +8,9 @@ import createGlobe from "./vendor/cobe-0.6.3.mjs";
 const PLACES = [[19.08, 72.88], [12.97, 77.59], [28.61, 77.21], [51.51, -0.13], [40.71, -74.01], [37.77, -122.42], [1.35, 103.82],
   [52.52, 13.4], [25.2, 55.27], [-33.87, 151.21], [35.68, 139.69], [-23.55, -46.63], [48.86, 2.35], [43.65, -79.38], [-1.29, 36.82]];
 const PALETTE = {
-  dark: { dark: 1, diffuse: 1.2, mapBrightness: 5.6, mapBaseBrightness: 0.02, baseColor: [0.24, 0.2, 0.55], markerColor: [0.0, 0.85, 1.0], glowColor: [0.26, 0.2, 0.62] },
-  light: { dark: 0, diffuse: 1.4, mapBrightness: 9, mapBaseBrightness: 0.05, baseColor: [0.96, 0.97, 1.0], markerColor: [0.0, 0.44, 0.89], glowColor: [0.86, 0.9, 1.0] },
+  // dark: a violet sphere with faint ocean dots so the whole ball reads, lit evenly; light: a soft periwinkle sphere with dark land dots
+  dark: { dark: 1, diffuse: 1, mapBrightness: 7.5, mapBaseBrightness: 0.18, baseColor: [0.3, 0.26, 0.7], markerColor: [0.0, 0.85, 1.0], glowColor: [0.32, 0.26, 0.75] },
+  light: { dark: 0, diffuse: 1, mapBrightness: 4, mapBaseBrightness: 0, baseColor: [0.72, 0.78, 1.0], markerColor: [0.0, 0.44, 0.89], glowColor: [0.9, 0.93, 1.0] },
 };
 const reduce = () => matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("wx-reduce");
 const themeNow = () => (document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark");

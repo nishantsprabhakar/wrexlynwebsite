@@ -22,8 +22,8 @@ function start() {
   try {
     globe = createGlobe(canvas, {
       devicePixelRatio: dpr, width: width * dpr, height: width * dpr,
-      phi, theta: 0.28, dark: 1, diffuse: 1.25, mapSamples: 18000, mapBrightness: 5.2, mapBaseBrightness: 0.02,
-      baseColor: [0.16, 0.42, 0.34], markerColor: [0.39, 0.97, 0.76], glowColor: [0.12, 0.42, 0.33],
+      phi, theta: 0.28, dark: 1, diffuse: 1, mapSamples: 18000, mapBrightness: 7, mapBaseBrightness: 0.16,
+      baseColor: [0.2, 0.5, 0.42], markerColor: [0.39, 0.97, 0.76], glowColor: [0.16, 0.48, 0.38],
       markers: places.map((p) => ({ location: p, size: 0.05 })),
       onRender(state) {
         t += 0.016;
