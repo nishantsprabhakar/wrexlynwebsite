@@ -10,6 +10,7 @@
 <meta property="og:title" content="Why Wrexlyn Workspace — AI that checks its own work">
 <meta property="og:description" content="Several engines draft, cross-check, repair and verify — then hand you a finished file.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
+<script src="theme.js"></script>
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="pitch.css">
 </head>
@@ -20,7 +21,7 @@
 
 <header class="nav">
   <a class="brand" href="../index.html"><img src="icon.svg" alt=""><span><b>WREXLYN</b><small>Why Wrexlyn Workspace</small></span></a>
-  <a class="cta-s cta-dl" href="https://wrexlyn.pages.dev/download/">⬇ Download</a><a class="cta-s" data-open-app href="https://wrexlyn.pages.dev/">Open Wrexlyn</a>
+  <a class="cta-s cta-dl" href="https://wrexlyn.pages.dev/download/">⬇ Download</a><a class="cta-s" data-open-app href="https://wrexlyn.pages.dev/">Open Wrexlyn</a><span data-theme-toggle></span>
 </header>
 
 <main id="top">
@@ -85,15 +86,15 @@
           <path id="w5" d="M680 180 L 800 180"/>
         </g>
         <g class="pulses"><circle r="5" class="p p1"/><circle r="5" class="p p2"/><circle r="5" class="p p3"/><circle r="5" class="p p4"/><circle r="5" class="p p5"/></g>
-        <g class="node eng" data-step="0"><rect x="40" y="40" width="110" height="60" rx="16"/><text x="95" y="77">C1</text></g>
-        <g class="node eng" data-step="0"><rect x="40" y="150" width="110" height="60" rx="16"/><text x="95" y="187">C2</text></g>
-        <g class="node eng" data-step="0"><rect x="40" y="260" width="110" height="60" rx="16"/><text x="95" y="297">D1</text></g>
+        <g class="node eng" data-step="0"><rect x="40" y="40" width="110" height="60" rx="16"/><text x="95" y="77">Model A</text></g>
+        <g class="node eng" data-step="0"><rect x="40" y="150" width="110" height="60" rx="16"/><text x="95" y="187">Model B</text></g>
+        <g class="node eng" data-step="0"><rect x="40" y="260" width="110" height="60" rx="16"/><text x="95" y="297">Model C</text></g>
         <g class="node st" data-step="1"><circle cx="425" cy="180" r="46"/><text x="425" y="176">Cross</text><text x="425" y="194">review</text></g>
         <g class="node st" data-step="2"><circle cx="635" cy="180" r="46"/><text x="635" y="185">Repair</text></g>
         <g class="node out" data-step="3"><rect x="800" y="130" width="160" height="100" rx="20"/><text x="880" y="174">Verified</text><text x="880" y="196" class="sm">✓ every goal checked</text></g>
       </svg>
       <ol class="steps">
-        <li data-step="0"><b>Draft</b> Each engine works on its part. C1, C2, D1 or free models.</li>
+        <li data-step="0"><b>Draft</b> Each engine works on its part: frontier models, open models or free ones.</li>
         <li data-step="1"><b>Cross-review</b> A different engine checks every draft for errors and gaps, and fact-checks every claim and figure.</li>
         <li data-step="2"><b>Repair</b> Problems go back with specific fixes, up to two rounds.</li>
         <li data-step="3"><b>Verify</b> An independent check against your success criteria, every figure recomputed, then an honest verdict.</li>
@@ -209,10 +210,10 @@
     <div class="wiz rv d2" id="wiz">
       <div class="wiz-ask"><span class="mono">Goal</span><span id="wizType" class="typed"></span><i class="caret"></i></div>
       <div class="wiz-team" id="wizTeam">
-        <div class="bot"><b>Market Researcher</b><small>C1 · web research</small><em>waiting</em></div>
-        <div class="bot"><b>Revenue Modeller</b><small>C2 · numbers</small><em>waiting</em></div>
-        <div class="bot"><b>Competitor Analyst</b><small>D1 · research</small><em>waiting</em></div>
-        <div class="bot"><b>Brief Writer</b><small>C1 · writing</small><em>waiting</em></div>
+        <div class="bot"><b>Market Researcher</b><small>Frontier model · web research</small><em>waiting</em></div>
+        <div class="bot"><b>Revenue Modeller</b><small>Frontier model · numbers</small><em>waiting</em></div>
+        <div class="bot"><b>Competitor Analyst</b><small>Open model · research</small><em>waiting</em></div>
+        <div class="bot"><b>Brief Writer</b><small>Frontier model · writing</small><em>waiting</em></div>
         <div class="bot"><b>Verifier</b><small>Independent check</small><em>waiting</em></div>
       </div>
       <div class="wiz-verdict"><div class="bar"><span id="wizBar"></span></div><p id="wizV">Criteria checked: 0 of 8</p></div>
@@ -274,7 +275,7 @@
       <div class="card rv d2"><span class="big">▭</span><h3>Browser</h3><p>The full desktop layout in any browser. Pair it with Wrexlyn on your PC with a 6-digit code to use your apps there.</p></div>
       <div class="card rv d3"><span class="big">⌂</span><h3>PC</h3><p>Coding tasks with any engine, background bots, your own templates, checkpoints and one-click rollback.</p></div>
     </div>
-    <p class="note rv">Engines appear as C1, C2, D1 and free models. The <a href="https://wrexlyn.pages.dev/?ledger">engine ledger</a> in the app says which is which. Wrexlyn has no servers of its own for your work: requests go from your device to the engine you choose.</p>
+    <p class="note rv">Wrexlyn works with the leading frontier models, open models and free models; the <a href="https://wrexlyn.pages.dev/?ledger">engine ledger</a> in the app lists which ones are connected. Wrexlyn has no servers of its own for your work: requests go from your device to the engine you choose.</p>
   </div>
 </section>
 

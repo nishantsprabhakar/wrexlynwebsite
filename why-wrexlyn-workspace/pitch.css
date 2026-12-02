@@ -29,6 +29,7 @@ main,header,footer{position:relative;z-index:1}
 .brand img{width:30px;height:30px;border-radius:8px}
 .brand b{font:700 16px var(--disp);letter-spacing:.06em}
 .brand small{display:block;font:500 10.5px var(--mono);color:var(--mute);letter-spacing:.04em}
+.cta-s+.cta-s{margin-left:0}
 .cta-s{margin-left:auto;flex:none;padding:8px 14px;border-radius:10px;font-weight:600;font-size:13.5px;color:#fff;background:linear-gradient(135deg,var(--a1),#3d8bff)}
 
 /* layout & type */
@@ -297,3 +298,161 @@ html.embedded .nav .cta-dl{display:none}
 .rs-feats{display:grid;gap:12px}
 .gr-feats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
 @media (max-width:980px){.rs-grid{grid-template-columns:1fr}.gr-feats{grid-template-columns:1fr}}
+
+
+/* ======================================================================================================
+ * LIGHT THEME: "Daylight" for the Why Wrexlyn page.
+ * theme.js sets <html data-theme="light|dark">; dark is everything above, untouched. Everything below is
+ * scoped to :root[data-theme="light"]. The palette follows the desktop app's Daylight theme (css/daylight.css):
+ * canvas #f5f5f7, white surfaces, ink #1d1d1f, hairlines, soft shadows instead of neon glows.
+ * Accents are deepened so text set in them reaches 4.5:1 on white and on #f5f5f7.
+ * ====================================================================================================== */
+:root[data-theme="light"]{
+  color-scheme:light;
+  --bg:#f5f5f7;--ink:#1d1d1f;--mute:#56565b;--dim:#6e6e73;--line:rgba(0,0,0,.08);--line2:rgba(0,0,0,.12);
+  --glass:#fff;--a1:#5b3fd6;--a2:#0066cc;--a3:#0a7d5a;--hot:#c2410c;--bad:#d70015;--warn:#b25000;
+  --sh:0 1px 2px rgba(0,0,0,.04),0 8px 28px -12px rgba(0,0,0,.14);
+  --sh2:0 2px 4px rgba(0,0,0,.05),0 18px 44px -18px rgba(0,0,0,.22);
+  --tint:rgba(0,113,227,.07);--tint2:rgba(0,113,227,.4);
+}
+:root[data-theme="light"] ::selection{background:rgba(0,113,227,.18)}
+
+/* background: pale washes of colour in place of the aurora, a hairline grid */
+:root[data-theme="light"] .aurora i:nth-child(1){--c:rgba(91,63,214,.11)}
+:root[data-theme="light"] .aurora i:nth-child(2){--c:rgba(0,113,227,.10)}
+:root[data-theme="light"] .aurora i:nth-child(3){--c:rgba(10,160,110,.08);opacity:1}
+:root[data-theme="light"] .grid-bg{background-image:linear-gradient(rgba(0,0,0,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.05) 1px,transparent 1px);opacity:.55}
+
+/* header: frosted white */
+:root[data-theme="light"] .nav{background:rgba(255,255,255,.78);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom-color:rgba(0,0,0,.08)}
+:root[data-theme="light"] .brand b{color:var(--ink)}
+:root[data-theme="light"] .cta-s{background:#0071e3;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+:root[data-theme="light"] .nav .cta-dl{background:#1d1d1f;color:#fff}
+
+/* type */
+:root[data-theme="light"] h1,:root[data-theme="light"] h2,:root[data-theme="light"] h3{color:var(--ink)}
+:root[data-theme="light"] .note{border-left-color:rgba(91,63,214,.55)}
+
+/* buttons */
+:root[data-theme="light"] .btn{background:#fff;border-color:var(--line2);box-shadow:0 1px 2px rgba(0,0,0,.05)}
+:root[data-theme="light"] .btn:hover{box-shadow:0 2px 4px rgba(0,0,0,.05),0 12px 28px -14px rgba(0,0,0,.25)}
+:root[data-theme="light"] .btn.pri{background:linear-gradient(135deg,#5b3fd6,#0066cc);box-shadow:0 1px 2px rgba(0,0,0,.08),0 14px 34px -16px rgba(0,102,204,.6)}
+:root[data-theme="light"] .btn.pri:hover{box-shadow:0 2px 4px rgba(0,0,0,.08),0 18px 40px -14px rgba(0,102,204,.6)}
+:root[data-theme="light"] .ctas .btn.dl{border-color:rgba(0,113,227,.35);background:rgba(0,113,227,.07);color:var(--ink)}
+
+/* hero */
+:root[data-theme="light"] .pill{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+:root[data-theme="light"] .dot{animation-name:pingL}
+@keyframes pingL{0%{box-shadow:0 0 0 0 rgba(10,125,90,.45)}100%{box-shadow:0 0 0 10px rgba(10,125,90,0)}}
+:root[data-theme="light"] .demo{background:#fff;border-color:rgba(0,0,0,.09);box-shadow:0 2px 6px rgba(0,0,0,.04),0 40px 80px -40px rgba(20,40,90,.35)}
+:root[data-theme="light"] .demo-top{background:#fafafc}
+:root[data-theme="light"] .demo-top i{background:#d2d2d7}
+:root[data-theme="light"] .ln{background:rgba(0,0,0,.07)}
+:root[data-theme="light"] .num.bad{background:rgba(215,0,21,.08)}
+:root[data-theme="light"] .num.good{background:rgba(10,125,90,.1)}
+:root[data-theme="light"] .scan{background:linear-gradient(180deg,transparent,rgba(0,113,227,.09),transparent);border-bottom-color:rgba(0,113,227,.4)}
+:root[data-theme="light"] .demo-foot{background:#fafafc}
+:root[data-theme="light"] .chip{border-color:rgba(0,113,227,.3);background:rgba(0,113,227,.06)}
+:root[data-theme="light"] .chip.bad{border-color:rgba(215,0,21,.3);background:rgba(215,0,21,.05)}
+:root[data-theme="light"] .chip.good{border-color:rgba(10,125,90,.35);background:rgba(10,125,90,.07)}
+:root[data-theme="light"] .spin{border-color:rgba(0,0,0,.12);border-top-color:currentColor}
+
+/* surfaces: white cards on the grey canvas, with hairlines and soft shadows */
+:root[data-theme="light"] .card,:root[data-theme="light"] .flow,:root[data-theme="light"] .wiz,:root[data-theme="light"] .fcard,
+:root[data-theme="light"] .stat,:root[data-theme="light"] .chart,:root[data-theme="light"] .algo,:root[data-theme="light"] .bf,
+:root[data-theme="light"] .dt{background:#fff;border-color:rgba(0,0,0,.07);box-shadow:var(--sh)}
+:root[data-theme="light"] .card:hover{border-color:rgba(0,0,0,.1);box-shadow:var(--sh2)}
+:root[data-theme="light"] .card::after{background:radial-gradient(300px circle at var(--mx,50%) var(--my,0%),rgba(0,113,227,.06),transparent 60%)}
+:root[data-theme="light"] .big{color:var(--a2);background:linear-gradient(135deg,rgba(91,63,214,.12),rgba(0,113,227,.12))}
+
+/* how: the convergence flow (the SVG gradients are recoloured here; stop-color in CSS beats the attribute) */
+:root[data-theme="light"] .wires path{stroke:rgba(0,0,0,.12)}
+:root[data-theme="light"] .flow.in .wires path{stroke:url(#gA)}
+:root[data-theme="light"] #gA stop:first-child{stop-color:#5b3fd6}
+:root[data-theme="light"] #gA stop:last-child{stop-color:#0071e3}
+:root[data-theme="light"] #gB stop:first-child{stop-color:#0071e3}
+:root[data-theme="light"] #gB stop:last-child{stop-color:#0a7d5a}
+:root[data-theme="light"] .pulses .p{fill:#0071e3;stroke:rgba(0,113,227,.22)}
+:root[data-theme="light"] .node rect,:root[data-theme="light"] .node circle{fill:#fff;stroke:rgba(0,0,0,.16)}
+:root[data-theme="light"] .node.on rect,:root[data-theme="light"] .node.on circle{fill:#eef5ff;stroke:#0071e3;filter:drop-shadow(0 6px 14px rgba(0,113,227,.28))}
+:root[data-theme="light"] .node.out.on rect{fill:#ecf7f2;stroke:var(--a3);filter:drop-shadow(0 6px 14px rgba(10,125,90,.25))}
+:root[data-theme="light"] .steps li{background:#fff}
+:root[data-theme="light"] .steps li.on{border-color:var(--tint2);background:#f2f7fe;box-shadow:0 6px 18px -12px rgba(0,113,227,.45)}
+
+/* algorithms & the Convergence Protocol */
+:root[data-theme="light"] .alg{background:#fff;border-color:rgba(0,0,0,.08)}
+:root[data-theme="light"] .alg:hover{border-color:rgba(0,0,0,.14)}
+:root[data-theme="light"] .alg i{border-color:rgba(0,0,0,.12)}
+:root[data-theme="light"] .alg::after{background:linear-gradient(100deg,transparent 30%,rgba(0,113,227,.1),transparent 70%)}
+:root[data-theme="light"] .alg.on{border-color:rgba(0,113,227,.45);background:#f2f7fe;box-shadow:0 10px 24px -14px rgba(0,113,227,.5)}
+:root[data-theme="light"] .alg.on i{background:linear-gradient(135deg,#5b3fd6,#0066cc)}
+:root[data-theme="light"] .alg.done i{border-color:rgba(10,125,90,.4);background:rgba(10,125,90,.06)}
+:root[data-theme="light"] .algo-d{background:#f5f5f7;border-left-color:#0071e3}
+:root[data-theme="light"] .pcp{border-color:rgba(91,63,214,.22);background:linear-gradient(135deg,rgba(91,63,214,.07),rgba(0,113,227,.04)),#fff;box-shadow:var(--sh)}
+:root[data-theme="light"] .pcp-head .star{background:linear-gradient(135deg,#5b3fd6,#0066cc);animation-name:glowpL}
+@keyframes glowpL{50%{box-shadow:0 8px 24px -6px rgba(91,63,214,.55)}}
+:root[data-theme="light"] .pcp-steps li{background:rgba(255,255,255,.9);border-color:rgba(0,0,0,.07);opacity:.6}
+:root[data-theme="light"] .pcp-steps li.on,:root[data-theme="light"] .pcp-steps li.done{opacity:1}
+:root[data-theme="light"] .pcp-steps li.on{border-color:var(--tint2);box-shadow:0 10px 26px -14px rgba(0,113,227,.5)}
+:root[data-theme="light"] .pcp-steps i{background:rgba(0,0,0,.06)}
+:root[data-theme="light"] .pcp-steps li.on i,:root[data-theme="light"] .pcp-steps li.done i{background:linear-gradient(135deg,#5b3fd6,#0066cc)}
+:root[data-theme="light"] .pcp-bar,:root[data-theme="light"] .bar{background:rgba(0,0,0,.07)}
+
+/* bots: the activity feed */
+:root[data-theme="light"] .feed{background:#fff;border-color:rgba(0,0,0,.08);box-shadow:var(--sh2)}
+:root[data-theme="light"] .feed li{background:#fafafc;border-color:rgba(0,0,0,.07)}
+:root[data-theme="light"] .feed li.ask{border-color:rgba(178,80,0,.4);background:#fff8ef}
+:root[data-theme="light"] .feed li .ok{color:#fff;background:var(--warn)}
+:root[data-theme="light"] .feed li.okd{border-color:rgba(10,125,90,.4);background:#f5fbf8}
+:root[data-theme="light"] .feed li.okd .ok{background:var(--a3)}
+
+/* Bot Wizard */
+:root[data-theme="light"] .wiz-ask{background:#f5f5f7;border-color:rgba(0,0,0,.08)}
+:root[data-theme="light"] .bot{background:#fff;border-color:rgba(0,0,0,.08)}
+:root[data-theme="light"] .bot em{border-color:rgba(0,0,0,.12)}
+:root[data-theme="light"] .bot.work{border-color:var(--tint2);background:#f6faff;box-shadow:0 10px 24px -14px rgba(0,113,227,.45)}
+:root[data-theme="light"] .bot.work em{border-color:var(--tint2);background:#fff}
+:root[data-theme="light"] .bot.fix{border-color:rgba(178,80,0,.45);background:#fffaf3}
+:root[data-theme="light"] .bot.fix em{border-color:rgba(178,80,0,.45);background:#fff}
+:root[data-theme="light"] .bot.pass{border-color:rgba(10,125,90,.4);background:#f5fbf8}
+:root[data-theme="light"] .bot.pass em{border-color:rgba(10,125,90,.4);background:#fff}
+
+/* finished files: Office colours; white pages lifted off a soft-grey card by a hairline */
+:root[data-theme="light"] .doc .fh{color:#185abd}
+:root[data-theme="light"] .ppt .fh{color:#c43e1c}
+:root[data-theme="light"] .xls .fh{color:#107c41}
+:root[data-theme="light"] .pdf .fh{color:#b30b00}
+:root[data-theme="light"] .fcard{background:#f9f9fb}
+:root[data-theme="light"] .page{background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.07),0 14px 30px -18px rgba(0,0,0,.3)}
+
+/* proof: stats and the verdict chart (grey vs. blue bars differ in lightness, not only hue) */
+:root[data-theme="light"] .stat b{background:linear-gradient(100deg,#1d1d1f,#0066cc);-webkit-background-clip:text;background-clip:text;color:transparent}
+:root[data-theme="light"] .crow .track,:root[data-theme="light"] .dt .rowd .track{background:#ececf0}
+:root[data-theme="light"] .crow .fill.a,:root[data-theme="light"] .dt .rowd .fill.a{background:#a1a1a8}
+:root[data-theme="light"] .crow .fill.b{background:linear-gradient(90deg,#5b3fd6,#0066cc)}
+
+/* vs. the model on its own */
+:root[data-theme="light"] .dt::before{background:linear-gradient(140deg,rgba(0,113,227,.35),transparent 40%,rgba(91,63,214,.3))}
+:root[data-theme="light"] .dt .imp b{background:linear-gradient(100deg,#1d1d1f,#0066cc 55%,#0a7d5a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:none}
+:root[data-theme="light"] .dt .rowd .fill.b{background:linear-gradient(90deg,#5b3fd6,#0066cc,#0a7d5a);box-shadow:none}
+
+/* product screenshots: the app shots stay as they are, framed like prints on paper */
+:root[data-theme="light"] .shot{background:#fff;border-color:rgba(0,0,0,.08);box-shadow:0 2px 6px rgba(0,0,0,.04),0 40px 90px -44px rgba(20,30,60,.45)}
+:root[data-theme="light"] .shot.space{box-shadow:0 2px 6px rgba(0,0,0,.04),0 40px 100px -40px rgba(91,63,214,.45)}
+:root[data-theme="light"] .shot figcaption{background:#fff}
+
+/* closing & footer */
+:root[data-theme="light"] .foot{background:rgba(255,255,255,.6);border-top-color:rgba(0,0,0,.08)}
+:root[data-theme="light"] .foot a{color:var(--mute)}
+:root[data-theme="light"] .foot a:hover{color:var(--a2)}
+:root[data-theme="light"] .dl-foot{background:linear-gradient(135deg,#5b3fd6,#0066cc);box-shadow:0 8px 22px -12px rgba(0,102,204,.7)}
+
+/* the header with the light / dark switch: fits a phone */
+@media (max-width:560px){.nav .brand>span{display:none}.nav{gap:10px}}
+@media (max-width:400px){.nav .cta-dl{display:none}.nav .cta-dl+.cta-s{margin-left:auto}}
+
+/* review fixes */
+.aurora{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.nav{-webkit-backdrop-filter:saturate(160%) blur(16px);backdrop-filter:saturate(160%) blur(16px)}
+h1,h2.t{text-wrap:balance}
+@media (max-width:760px){.flow{grid-template-columns:1fr;overflow-x:auto;-webkit-overflow-scrolling:touch}.flow svg{min-width:620px}}

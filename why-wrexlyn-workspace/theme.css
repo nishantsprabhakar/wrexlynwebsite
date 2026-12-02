@@ -1,0 +1,28 @@
+/* Wrexlyn — the light / dark switch (theme.js) · © Nishant Prabhakar */
+[data-theme-toggle]{display:inline-flex;align-items:center}
+.wx-tt{position:relative;display:inline-flex;align-items:center;justify-content:space-between;width:62px;height:32px;padding:0 7px;border-radius:999px;cursor:pointer;flex:none;
+  border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#c9d0ee;font:inherit;-webkit-tap-highlight-color:transparent;transition:background .3s,border-color .3s}
+.wx-tt:hover{border-color:rgba(0,217,255,.55)}
+.wx-tt:focus-visible{outline:2px solid #00d9ff;outline-offset:2px}
+.wx-tt-i{position:relative;z-index:1;display:grid;place-items:center;width:18px;height:18px;transition:color .3s,opacity .3s}
+.wx-tt svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wx-tt-moon svg{fill:currentColor;stroke:none}
+.wx-tt-k{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#7c5cff,#00d9ff);box-shadow:0 4px 12px -3px rgba(0,217,255,.7);
+  transform:translateX(30px);transition:transform .38s cubic-bezier(.3,1.5,.5,1),background .3s}
+:root[data-theme="dark"] .wx-tt-moon{color:#fff}
+:root[data-theme="dark"] .wx-tt-sun{opacity:.55}
+:root[data-theme="light"] .wx-tt{border-color:rgba(0,0,0,.12);background:#fff;color:#6e6e73;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+:root[data-theme="light"] .wx-tt:hover{border-color:rgba(0,113,227,.45)}
+:root[data-theme="light"] .wx-tt-k{transform:none;background:linear-gradient(135deg,#ffb020,#ff7a1a);box-shadow:0 4px 12px -3px rgba(255,140,30,.6)}
+:root[data-theme="light"] .wx-tt-sun{color:#fff}
+:root[data-theme="light"] .wx-tt-moon{opacity:.55}
+/* a gentle cross-fade while the page changes theme */
+.wx-theme-swap,.wx-theme-swap *{transition:background-color .35s ease,color .35s ease,border-color .35s ease,fill .35s ease!important}
+.wx-theme-swap .wx-tt-k{transition:transform .38s cubic-bezier(.3,1.5,.5,1),background .3s!important}
+@media (prefers-reduced-motion:reduce){.wx-tt-k{transition:none}.wx-theme-swap,.wx-theme-swap *{transition:none!important}}
+
+/* where the switch sits on the phone home screen */
+/* top right, level with the corner bracket and clear of the loader's ring and glow below it */
+.hm-theme{align-self:flex-end;position:relative;z-index:1;margin:-12px 30px 14px 0;flex:none}
+/* in the Why Wrexlyn header */
+.nav [data-theme-toggle]{margin-left:4px}
