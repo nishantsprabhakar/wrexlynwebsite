@@ -456,3 +456,10 @@ html.embedded .nav .cta-dl{display:none}
 .nav{-webkit-backdrop-filter:saturate(160%) blur(16px);backdrop-filter:saturate(160%) blur(16px)}
 h1,h2.t{text-wrap:balance}
 @media (max-width:760px){.flow{grid-template-columns:1fr;overflow-x:auto;-webkit-overflow-scrolling:touch}.flow svg{min-width:620px}}
+
+/* Any model. Anywhere. — the globe section */
+.gl-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.gl-facts{list-style:none;margin:26px 0 0;padding:0;max-width:460px;border-top:1px solid var(--line)}
+.gl-facts li{display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);font:500 13px var(--mono);letter-spacing:.04em}
+.gl-facts b{color:var(--ink)}.gl-facts span{color:var(--mute)}
+@media (max-width:860px){.gl-grid{grid-template-columns:1fr}}

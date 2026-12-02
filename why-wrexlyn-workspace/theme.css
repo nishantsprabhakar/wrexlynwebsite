@@ -26,3 +26,32 @@
 .hm-theme{align-self:flex-end;position:relative;z-index:1;margin:-12px 30px 14px 0;flex:none}
 /* in the Why Wrexlyn header */
 .nav [data-theme-toggle]{margin-left:4px}
+
+/* the rotating globe (globe.js) */
+.gl-stage{position:relative;aspect-ratio:1;width:100%;max-width:560px;margin:0 auto}
+.gl-stage canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;opacity:0;transform:scale(.92);transition:opacity 1.4s ease,transform 1.6s cubic-bezier(.2,.8,.2,1);outline:none}
+.gl-stage canvas[data-globe="interactive"]{cursor:grab;touch-action:pan-y}
+.gl-stage canvas:focus-visible{box-shadow:0 0 0 2px #00d9ff}
+.gl-stage.globe-ready canvas{opacity:1;transform:none}.gl-stage.globe-grab canvas{cursor:grabbing}
+.gl-halo{position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle,rgba(124,92,255,.22),rgba(0,217,255,.06) 55%,transparent 70%);filter:blur(12px);pointer-events:none}
+.gl-ring{position:absolute;inset:2%;border-radius:50%;border:1px solid rgba(0,217,255,.16);transform:rotateX(74deg);animation:glOrbit 28s linear infinite;pointer-events:none}
+.gl-ring.r2{inset:-5%;border-style:dashed;border-color:rgba(124,92,255,.18);transform:rotateX(70deg) rotateY(16deg);animation-duration:42s;animation-direction:reverse}
+@keyframes glOrbit{to{rotate:360deg}}
+.gl-chip{position:absolute;display:flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;font:600 11px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:#eef1ff;
+  background:rgba(12,17,36,.78);border:1px solid rgba(0,217,255,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 10px 28px -14px rgba(0,217,255,.6);animation:glFloat 6s ease-in-out infinite;pointer-events:none;white-space:nowrap}
+.gl-chip i{width:7px;height:7px;border-radius:50%;background:#00d9ff;animation:glPing 2.2s ease-out infinite}
+.gl-chip.c1{left:0;top:22%}.gl-chip.c2{right:0;top:10%;animation-delay:-2s}.gl-chip.c3{right:4%;bottom:14%;animation-delay:-4s}
+@keyframes glFloat{50%{transform:translateY(-9px)}}
+@keyframes glPing{0%{box-shadow:0 0 0 0 rgba(0,217,255,.6)}70%,100%{box-shadow:0 0 0 8px rgba(0,217,255,0)}}
+.gl-hint{position:absolute;left:50%;bottom:-8px;translate:-50%;margin:0;font:600 10px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.24em;color:#7d86ad;text-transform:uppercase}
+.gl-stage.noGl canvas{opacity:1;transform:none;background:radial-gradient(circle at 38% 34%,rgba(0,217,255,.35),rgba(60,40,140,.5) 45%,rgba(4,6,13,.9) 70%)}
+.gl-stage.noGl .gl-hint{display:none}
+:root[data-theme="light"] .gl-halo{background:radial-gradient(circle,rgba(0,113,227,.14),rgba(124,92,255,.05) 55%,transparent 70%)}
+:root[data-theme="light"] .gl-ring{border-color:rgba(0,113,227,.18)}:root[data-theme="light"] .gl-ring.r2{border-color:rgba(91,61,245,.16)}
+:root[data-theme="light"] .gl-chip{color:#1d1d1f;background:rgba(255,255,255,.88);border-color:rgba(0,113,227,.3);box-shadow:0 10px 24px -14px rgba(0,60,140,.45)}
+:root[data-theme="light"] .gl-chip i{background:#0071e3}
+:root[data-theme="light"] .gl-hint{color:#6e6e73}
+:root[data-theme="light"] .gl-stage.noGl canvas{background:radial-gradient(circle at 38% 34%,#fff,#dbe6ff 50%,#b8c8f0 72%)}
+@media (prefers-reduced-motion:reduce){.gl-ring,.gl-chip,.gl-chip i{animation:none}.gl-stage canvas{transition:none}}
+html.wx-reduce .gl-ring,html.wx-reduce .gl-chip,html.wx-reduce .gl-chip i{animation:none}
+@media (max-width:600px){.gl-chip{font-size:9.5px;padding:6px 9px}}
